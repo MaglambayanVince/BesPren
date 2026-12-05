@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Create account · {{ APP_NAME }}{% endblock %}
+{% block body %}
+<main class="auth">
+  <h1>Create your account</h1>
+  <p class="lede">Your data stays separate from every other account.</p>
+  <form method="post" class="stack">
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <label>Name <input type="text" name="name" value="{{ form.get('name', '') }}" required autofocus maxlength="80" autocomplete="name"></label>
+    <label>Email <input type="email" name="email" value="{{ form.get('email', '') }}" required maxlength="120" autocomplete="email"></label>
+    <label>Password <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+    {% if invite_required %}
+    <label>Invite code <input type="text" name="invite" value="{{ form.get('invite', '') }}" placeholder="BES-XXXX-XXXX" required autocapitalize="characters" autocomplete="off"></label>
+    {% endif %}
+    {% if consent_required %}
+    <label class="check"><input type="checkbox" name="accept" required>
+      <span>I understand this is a test version and I accept the <a href="{{ url_for('pages.privacy') }}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+    {% endif %}
+    <button class="primary">Create account</button>
+  </form>
+  <p class="alt">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</main>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Privacy notice · {{ APP_NAME }}{% endblock %}
+{% block body %}
+<main class="legal">
+  <h1>Privacy notice</h1>
+  <p class="lede">{{ APP_NAME }} is a student project in its testing phase. This notice says plainly what the app does with your information.</p>
+
+  <h2>What is stored</h2>
+  <ul>
+    <li><strong>Your account:</strong> your name, your email, and your password (stored only in scrambled form, never as plain text).</li>
+    <li><strong>What you put in the app:</strong> courses, tasks, grades, notes, uploaded files, flashcards, budget entries, savings goals, and your color and animation choices.</li>
+    <li><strong>The assistant:</strong> the messages you type to it are processed on the server. It keeps a short log of your recent messages and how it understood them, plus any phrases you teach it. Phrases it did not understand may be reviewed by the person running the test, to improve the assistant.</li>
+    <li><strong>Feedback:</strong> anything you send with the Feedback button, with the page you were on.</li>
+  </ul>
+
+  <h2>Who can see it</h2>
+  <p>Other testers cannot see your data. The app gives the test organizer an admin page that shows only totals, the feedback you send, and unrecognized assistant phrases. It does not show your tasks, notes, grades, or spending. The organizer does run the server, so they could technically open the database, and they promise to treat everything as confidential and to use it only to run and fix the test.</p>
+
+  <h2>Cookies and storage</h2>
+  <ul>
+    <li>A cookie keeps you signed in (for up to 30 days on a device).</li>
+    <li>Your browser stores your color theme and animation setting, and saves the app's own files so it loads faster. It does not save your data.</li>
+    <li>Fonts are loaded from Google Fonts, so your browser contacts Google's servers to get them.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li><strong>Export</strong> a copy of your data any time from the account menu (your name at the top right).</li>
+    <li><strong>Delete your account</strong> from the same menu. This permanently removes your data and uploaded files from the app.</li>
+    <li>Change your password from the same menu.</li>
+  </ul>
+
+  <h2>Test-version warnings</h2>
+  <ul>
+    <li>Things may break and data may be lost. Keep your own copy of anything important.</li>
+    <li>Do not store bank or card numbers, government ID numbers, or other highly sensitive information.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>{% if contact %}Questions or requests (including deleting data): <a href="mailto:{{ contact }}">{{ contact }}</a>.{% else %}Ask the person who invited you.{% endif %}</p>
+  <p><a href="javascript:history.back()">Back</a></p>
+</main>
+{% endblock %}

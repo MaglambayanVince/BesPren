@@ -1,0 +1,77 @@
+/* ==========================================================================
+   BesPren color themes. EVERY color in the app comes from the variables below.
+   - The default theme ("Bright campus") is the :root block.
+   - Each other preset overrides some or all variables inside html[data-theme="..."].
+   - To make your own preset: copy a block, rename it, change the values, then add its
+     id + name + three swatch colors to PRESETS in static/js/theme.js and to PRESET_IDS in
+     routes/settings.py.
+
+   What each variable colors:
+   --paper         page background                 --card         cards, top bar, panels
+   --ink           main text                       --muted        secondary text
+   --primary       buttons, active tabs/pills      --on-primary   text on primary
+   --primary-hover button hover                    --accent       links, checkboxes, progress bars, focus
+   --mark          highlighter (due soon, tips)    --on-mark      text on the highlighter
+   --rule          dividers and card borders       --field        input borders
+   --soft          code boxes, progress tracks     --tint         selected note, soft hover fill
+   --danger        overdue / over budget           --good         income
+   --warn          budget bar at 80%+              --hero         Home banner background
+   --on-hero       text on the banner              --hero-ring    ring around the banner number
+   --serif         heading font                    --sans         body font
+   ========================================================================== */
+:root {
+  --paper: #EAF1F8; --card: #FFFFFF; --ink: #14213D; --muted: #44546F;
+  --primary: #14213D; --on-primary: #FFFFFF; --primary-hover: #24375E; --accent: #3D6FE0;
+  --mark: #FFE08A; --on-mark: #14213D; --rule: #E3EBF3; --field: #7C8FA9;
+  --soft: #E3EBF3; --tint: #EEF3FB; --danger: #B3261E; --good: #1E6B3A; --warn: #D9A400;
+  --hero: #14213D; --on-hero: #FFFFFF; --hero-ring: #2D3E66;
+  --radius: 20px;
+  --serif: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html[data-theme="notebook"] {
+  --paper: #F6F7F9; --card: #FFFFFF; --ink: #1B2A41; --muted: #55627A;
+  --primary: #2F4B8A; --on-primary: #FFFFFF; --primary-hover: #243B6E; --accent: #2F4B8A;
+  --mark: #FFE566; --on-mark: #1B2A41; --rule: #D9DEE7; --field: #7E8BA0;
+  --soft: #E8ECF2; --tint: #EEF2FA; --hero: #2F4B8A; --on-hero: #FFFFFF; --hero-ring: #4A66A6;
+  --serif: "Newsreader", Georgia, serif;
+}
+
+html[data-theme="focus"] {
+  color-scheme: dark;
+  --paper: #0E131A; --card: #151C26; --ink: #E8EDF4; --muted: #9AA7B8;
+  --primary: #4FD1C5; --on-primary: #062521; --primary-hover: #7BE0D6; --accent: #4FD1C5;
+  --mark: #FFB86B; --on-mark: #1B1206; --rule: #243040; --field: #66788F;
+  --soft: #1E2836; --tint: #1B2532; --danger: #FF8A80; --good: #6EE7A0; --warn: #FFB86B;
+  --hero: #1D2B3F; --on-hero: #E8EDF4; --hero-ring: #2F4260;
+}
+
+html[data-theme="forest"] {
+  --paper: #EEF3EC; --card: #FFFFFF; --ink: #1B2E22; --muted: #475D4F;
+  --primary: #1F5A3A; --on-primary: #FFFFFF; --primary-hover: #174A2F; --accent: #2E7D4F;
+  --mark: #F6E27A; --on-mark: #1B2E22; --rule: #DDE8DE; --field: #758F7E;
+  --soft: #E1EBE2; --tint: #EAF3EC; --hero: #1F5A3A; --on-hero: #FFFFFF; --hero-ring: #3B7A58;
+}
+
+html[data-theme="sunset"] {
+  --paper: #FDEFE9; --card: #FFFFFF; --ink: #3A1F2B; --muted: #6B4A58;
+  --primary: #C2410C; --on-primary: #FFFFFF; --primary-hover: #9A3412; --accent: #C2410C;
+  --mark: #FFD166; --on-mark: #3A1F2B; --rule: #F3DCD0; --field: #A67C6B;
+  --soft: #F8E5DB; --tint: #FDEEE6; --hero: #3A1F2B; --on-hero: #FFFFFF; --hero-ring: #5C3646;
+}
+
+html[data-theme="berry"] {
+  --paper: #F3EEFA; --card: #FFFFFF; --ink: #241A3D; --muted: #55477A;
+  --primary: #5B3FD1; --on-primary: #FFFFFF; --primary-hover: #4A31B0; --accent: #5B3FD1;
+  --mark: #FFC2DD; --on-mark: #241A3D; --rule: #E4DCF3; --field: #8F83B5;
+  --soft: #E9E2F6; --tint: #F1ECFB; --hero: #241A3D; --on-hero: #FFFFFF; --hero-ring: #43366A;
+}
+
+html[data-theme="contrast"] {
+  --paper: #FFFFFF; --card: #FFFFFF; --ink: #000000; --muted: #333333;
+  --primary: #000000; --on-primary: #FFFFFF; --primary-hover: #333333; --accent: #0033CC;
+  --mark: #FFEB3B; --on-mark: #000000; --rule: #595959; --field: #4D4D4D;
+  --soft: #E6E6E6; --tint: #F0F0F0; --danger: #B00020; --good: #00600F; --warn: #9A6700;
+  --hero: #000000; --on-hero: #FFFFFF; --hero-ring: #555555;
+}

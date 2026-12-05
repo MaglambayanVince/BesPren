@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Admin · {{ APP_NAME }}{% endblock %}
+{% block body %}
+<main class="desk admin">
+  <h1>{{ APP_NAME }} admin</h1>
+  <p class="muted"><a href="{{ url_for('index') }}">← Back to the app</a></p>
+
+  <section class="bsec">
+    <h3>Overview</h3>
+    <div class="totals">
+      <div class="total"><span class="cap">Testers</span><span class="num">{{ users }}{% if max_users %} / {{ max_users }}{% endif %}</span></div>
+      <div class="total"><span class="cap">Version</span><span class="num">{{ version }}</span></div>
+      <div class="total"><span class="cap">Database size</span><span class="num">{{ db_mb if db_mb is not none else '–' }}{% if db_mb is not none %} MB{% endif %}</span></div>
+      <div class="total"><span class="cap">"Not what I meant" votes</span><span class="num">{{ unhelpful }}</span></div>
+    </div>
+    <p><a class="chip-btn" href="{{ url_for('admin.download_backup') }}">Download a backup (database + files)</a></p>
+  </section>
+
+  <section class="bsec">
+    <h3>Invite codes</h3>
+    <form method="post" action="{{ url_for('admin.create_invite') }}" class="inline-form">
+      <input name="note" placeholder="Note (e.g. Alpha, CPE section A)" maxlength="80" aria-label="Note">
+      <input name="max_uses" type="number" min="1" max="500" value="1" aria-label="How many people can use it">
+      <button class="primary">Create code</button>
+    </form>
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>Used</th><th>Note</th><th>Status</th><th></th></tr>
+      {% for i in invites %}
+      <tr><td><code>{{ i.code }}</code></td><td>{{ i.uses }} / {{ i.max_uses }}</td><td>{{ i.note }}</td><td>{{ 'active' if i.active else 'off' }}</td>
+        <td><form method="post" action="{{ url_for('admin.toggle_invite', invite_id=i.id) }}"><button class="link">{{ 'Turn off' if i.active else 'Turn on' }}</button></form></td></tr>
+      {% else %}<tr><td colspan="5" class="muted">No codes yet.</td></tr>{% endfor %}
+    </table></div>
+  </section>
+
+  <section class="bsec" id="feedback">
+    <h3>Feedback</h3>
+    {% for f in feedback %}
+    <div class="fb {{ 'done' if f.handled }}">
+      <p><strong>{{ f.kind }}</strong> from {{ user_names.get(f.user_id, 'a user') }} · {{ f.created_at.strftime('%b %d, %H:%M') }} · {{ f.page }} · v{{ f.version }}</p>
+      <p class="fb-msg">{{ f.message }}</p>
+      <form method="post" action="{{ url_for('admin.feedback_handled', item_id=f.id) }}"><button class="link">{{ 'Mark as open' if f.handled else 'Mark as handled' }}</button></form>
+    </div>
+    {% else %}<p class="muted">No feedback yet.</p>{% endfor %}
+  </section>
+
+  <section class="bsec">
+    <h3>Phrases the assistant did not understand</h3>
+    <p class="muted">Add the useful ones to <code>assistant/training.py</code>.</p>
+    <div class="table-wrap"><table>
+      {% for text, n in unknown %}<tr><td>{{ text }}</td><td>{{ n }}×</td></tr>
+      {% else %}<tr><td class="muted">None yet.</td></tr>{% endfor %}
+    </table></div>
+  </section>
+</main>
+{% endblock %}

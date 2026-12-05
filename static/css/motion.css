@@ -1,0 +1,112 @@
+/* ==========================================================================
+   BesPren motion. Every animation is defined here.
+   Timings:  --dur is how long most animations last (change it to make all of them faster or slower).
+   Modes (set from the Theme menu, stored on <html data-motion="...">):
+     full    - everything animates
+     reduced - fades only: no sliding, scaling, flipping, counting, or looping effects
+     off     - nothing animates
+   If nothing is chosen, the device's "reduce motion" setting decides.
+   ========================================================================== */
+:root { --dur: .28s; --ease: cubic-bezier(.2, .7, .2, 1); --shift: 12px; --shift-x: 28px; --lift: -2px; --press: .97; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(var(--shift)); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(calc(var(--shift) * -.5)) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes enter-row {
+  from { opacity: 0; transform: translateY(var(--shift)); box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--mark) 80%, transparent); }
+  to { opacity: 1; transform: none; box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--mark) 0%, transparent); }
+}
+@keyframes leave {
+  0% { opacity: 1; max-height: var(--h); }
+  55% { opacity: 0; transform: translateX(var(--shift-x)); max-height: var(--h); }
+  100% { opacity: 0; transform: translateX(var(--shift-x)); max-height: 0; padding-top: 0; padding-bottom: 0; margin: 0; border-width: 0; }
+}
+@keyframes complete {
+  0%, 38% { opacity: 1; max-height: var(--h); }
+  72% { opacity: 0; transform: translateX(var(--shift-x)); max-height: var(--h); }
+  100% { opacity: 0; transform: translateX(var(--shift-x)); max-height: 0; padding-top: 0; padding-bottom: 0; margin: 0; border-width: 0; }
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes pulse { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes alarm { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes slide-in-card { from { opacity: 0; transform: translateX(var(--shift-x)); } to { opacity: 1; transform: none; } }
+@keyframes slide-out-card { to { opacity: 0; transform: translateX(calc(var(--shift-x) * -1)); } }
+
+/* --- before an action: hover and press feedback --- */
+button, .pill, .course-card, .swatch, .chip-btn, .rate, .note-item, .del { transition: transform .15s var(--ease), background-color .15s, box-shadow .15s, color .15s, border-color .15s, filter .15s; }
+@media (hover: hover) {
+  button.primary:hover, .hero button:hover, .assistant-fab:hover { transform: translateY(var(--lift)); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+  .course-card:hover { transform: translateY(calc(var(--lift) * 2)); box-shadow: 0 10px 24px rgba(0, 0, 0, .14); }
+  .swatch:hover, .chip-btn:hover, .rate:hover { transform: translateY(var(--lift)); }
+  .del:hover { color: var(--danger); transform: scale(1.2); }
+}
+button:active, .course-card:active, .pill:active, .swatch:active { transform: scale(var(--press)); }
+
+/* --- opening menus --- */
+.theme-menu[open] .theme-panel, .add-course[open] .stack { animation: pop var(--dur) var(--ease); }
+.assistant-panel:not([hidden]) { animation: slide-in-card var(--dur) var(--ease); }
+.assistant-fab { animation: pop var(--dur) var(--ease); }
+
+/* --- switching pages and tabs --- */
+.view-enter { animation: rise .32s var(--ease); }
+.stagger .hero, .stagger .quick-grid > *, .stagger .course-card, .stagger .home-grid > * { animation: rise .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+/* --- after an action: new items, finished items, deleted items --- */
+.is-new { animation: enter-row .75s var(--ease); }
+.leaving { animation: leave .28s var(--ease) forwards; overflow: hidden; pointer-events: none; }
+.task-complete { animation: complete .48s var(--ease) forwards; overflow: hidden; pointer-events: none; }
+.task-complete .title, .task-complete .htitle { text-decoration: line-through; color: var(--muted); }
+
+/* --- budget: bars grow, and shake once when a category goes over --- */
+.bar .fill { transition: width .6s var(--ease); }
+.bar .fill.pulse-once { animation: alarm .5s .6s; }
+
+/* --- saving a note --- */
+.save-status::before { content: ""; display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; }
+.save-status[data-state="saving"]::before { display: inline-block; animation: pulse .9s infinite; }
+.save-status[data-state="saved"] { animation: fade .5s; }
+
+/* --- assistant --- */
+.msg { animation: rise .25s var(--ease); }
+.typing { display: inline-flex; gap: 5px; padding: .2rem 0; }
+.typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: bounce 1s infinite; }
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+.check { width: 22px; height: 22px; vertical-align: middle; margin-right: .4rem; }
+.check path { fill: none; stroke: var(--good); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 26; stroke-dashoffset: 26; animation: draw .45s .05s var(--ease) forwards; }
+
+/* --- flashcards: flip to the answer, slide to the next card --- */
+.flip { perspective: 1100px; }
+.flip-inner { display: grid; transform-style: preserve-3d; transition: transform .55s var(--ease); }
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--card); border: 2px solid var(--rule); border-radius: 16px; padding: 1.1rem 1.4rem; min-height: 11rem; }
+.face.back { transform: rotateY(180deg); border-color: var(--accent); }
+.flip.slide-in { animation: slide-in-card .35s var(--ease); }
+.flip.slide-out { animation: slide-out-card .28s var(--ease) forwards; }
+.rates { animation: rise .3s var(--ease); }
+
+.review .face { min-height: 11rem; font-size: 1.15rem; margin-top: 0; }
+.face .preview { min-height: 0; border: 0; padding: 0; }
+
+/* --- loading placeholders --- */
+.skeleton { min-height: 7rem; border-radius: var(--radius); margin-bottom: 1rem; background: linear-gradient(90deg, var(--soft) 25%, var(--tint) 50%, var(--soft) 75%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+
+/* --- reduced: fades only, nothing loops --- */
+html[data-motion="reduced"] { --shift: 0px; --shift-x: 0px; --lift: 0px; --press: 1; --dur: .15s; }
+html[data-motion="reduced"] .typing span, html[data-motion="reduced"] .skeleton, html[data-motion="reduced"] .save-status[data-state="saving"]::before,
+html[data-motion="reduced"] .bar .fill.pulse-once { animation: none; }
+html[data-motion="reduced"] .flip-inner, html[data-motion="reduced"] .bar .fill { transition: none; }
+html[data-motion="reduced"] .check path { animation: none; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]):not([data-motion="off"]) { --shift: 0px; --shift-x: 0px; --lift: 0px; --press: 1; --dur: .15s; }
+  html:not([data-motion="full"]):not([data-motion="off"]) .typing span, html:not([data-motion="full"]):not([data-motion="off"]) .skeleton,
+  html:not([data-motion="full"]):not([data-motion="off"]) .save-status[data-state="saving"]::before, html:not([data-motion="full"]):not([data-motion="off"]) .bar .fill.pulse-once { animation: none; }
+  html:not([data-motion="full"]):not([data-motion="off"]) .flip-inner, html:not([data-motion="full"]):not([data-motion="off"]) .bar .fill { transition: none; }
+  html:not([data-motion="full"]):not([data-motion="off"]) .check path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* --- off: nothing animates --- */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+html[data-motion="off"] .check path { stroke-dashoffset: 0; }

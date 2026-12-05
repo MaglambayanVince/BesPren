@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Offline · {{ APP_NAME }}{% endblock %}
+{% block body %}
+<main class="auth">
+  <h1>You're offline</h1>
+  <p class="lede">{{ APP_NAME }} needs an internet connection to load your data. Check your connection, then try again.</p>
+  <button class="primary" onclick="location.reload()">Try again</button>
+</main>
+{% endblock %}
